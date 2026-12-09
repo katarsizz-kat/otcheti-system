@@ -7,6 +7,10 @@ v2.0 (дизайн-система Sage & Sandstone):
 - st.balloons() заменён на celebrate_report_success() — пастельные шарики.
 Вся логика генерации PPTX (utils.pptx_builder) не тронута.
 """
+
+from site_access import require_access
+require_access()
+
 import streamlit as st
 import os
 import sys

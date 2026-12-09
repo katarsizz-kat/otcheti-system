@@ -1,3 +1,7 @@
+
+from site_access import require_access
+require_access()
+
 # pages/1_KR.py
 
 from pathlib import Path

@@ -1,4 +1,8 @@
 """Страница Продукт: входная точка."""
+
+from site_access import require_access
+require_access()
+
 import streamlit as st
 
 # Важно: должно быть первой командой Streamlit на странице

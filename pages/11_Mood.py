@@ -5,6 +5,10 @@
 рендерит три вкладки. Вся логика — в модулях mood/.
 """
 
+from site_access import require_access
+require_access()
+
+
 import sys
 from pathlib import Path
 

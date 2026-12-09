@@ -1,3 +1,7 @@
+
+from site_access import require_access
+require_access()
+
 import streamlit as st
 import streamlit.components.v1 as components
 from datetime import datetime, timezone, timedelta

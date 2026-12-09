@@ -7,6 +7,10 @@
 Здесь только подключение и запуск render_page().
 """
 
+from site_access import require_access
+require_access()
+
+
 from pathlib import Path
 import sys
 

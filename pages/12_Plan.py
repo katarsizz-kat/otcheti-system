@@ -1,4 +1,8 @@
 """Страница «План заказов». Входная точка."""
+
+from site_access import require_access
+require_access()
+
 import streamlit as st
 
 # ВАЖНО: st.set_page_config должен быть ПЕРВЫМ вызовом!

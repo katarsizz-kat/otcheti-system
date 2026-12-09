@@ -1,3 +1,7 @@
+
+from site_access import require_access
+require_access()
+
 # pages/5_🎯_Тест.py
 import streamlit as st
 import random

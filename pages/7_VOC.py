@@ -1,3 +1,7 @@
+
+from site_access import require_access
+require_access()
+
 import io
 import math
 import re

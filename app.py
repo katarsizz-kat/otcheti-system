@@ -10,6 +10,10 @@ v3.0 (дизайн-система Sage & Sandstone):
 - Пятница после 17:00 (МСК) — конфетти и пятничный подзаголовок.
 - Убраны мёртвые импорты (get_reports, render_report_card).
 """
+
+from site_access import require_access
+require_access()
+
 import streamlit as st
 from datetime import datetime
 

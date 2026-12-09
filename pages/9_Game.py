@@ -1,3 +1,7 @@
+
+from site_access import require_access
+require_access()
+
 import streamlit as st
 import datetime
 import random

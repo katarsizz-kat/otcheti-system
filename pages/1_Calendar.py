@@ -8,6 +8,10 @@ v2.0 (дизайн-система Sage & Sandstone):
 - render_theme_controls() — блок "Оформление" в сайдбаре.
 Вся бизнес-логика (Excel/PDF/Telegram, формулы) не тронута.
 """
+
+from site_access import require_access
+require_access()
+
 import streamlit as st
 import pandas as pd
 import io
