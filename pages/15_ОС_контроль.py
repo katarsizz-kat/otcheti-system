@@ -341,8 +341,6 @@ def render():
         chat_tmn = st.file_uploader("Тюмень: «Гости ОС Тюмень» (CSV)", type=["csv"])
         st.caption("Необязательно для скорости. Нужны сообщения за отчётный период и, если возможно, "
                    "за следующие два дня, чтобы сверить ответы ресторанов по переданным жалобам.")
-    if not st.toggle("Показать расчёт", key="os_kpi_pilot_show"):
-        return
     details = {}
     chat_files = {SPB: chat_spb.getvalue() if chat_spb else None, TMN: chat_tmn.getvalue() if chat_tmn else None}
     try:
@@ -409,6 +407,7 @@ def render():
     daily, hourly, weekday, joint = workload(speed, details)
     coverage_rows, attention = coverage_tables(
         details, source_gaps, limitations, journal_notes, bitrix_notes, audit_notes, bitrix_warnings)
+    downloads = st.container()
     dashboard, all_tab, delay_tab, outcomes_tab, entry_tab, complaints_tab, load_tab, coverage_tab, restaurant_tab, cold_tab, service_tab = st.tabs(
         ["Дашборд", "Все тикеты", "Ответы дольше 10 мин", "Решённость", "Проверка внесения",
          "Жалобы и рестораны", "Нагрузка", "Полнота и внимание", "Заказ не доставлен",
@@ -599,12 +598,12 @@ def render():
                                     ("Нагрузка по дням недели", weekday), ("Совместная работа", joint))),
             ("Все тикеты", visible_speed(speed)),
         )
-        cols = st.columns(3)
-        cols[0].download_button("Скачать общий Excel", download(leader, period_label=label), f"ОС контроль {label}.xlsx", mime)
+        cols = downloads.columns(3)
+        cols[0].download_button("Скачать общий Excel", download(leader, period_label=label), f"ОС контроль {label}.xlsx", mime, on_click="ignore")
         for col, person in zip(cols[1:], ("Женя", "Полина")):
             personal = personal_sections(person, speed, operators, delays, details, problem_rows, resolution,
                                         insertion_rows=insertion_rows, solved_rows=solved_rows)
-            col.download_button(f"Скачать Excel: {person}", download(personal, period_label=label, person=person), f"ОС контроль {label} {person}.xlsx", mime)
+            col.download_button(f"Скачать Excel: {person}", download(personal, period_label=label, person=person), f"ОС контроль {label} {person}.xlsx", mime, on_click="ignore")
 
 
 if __name__ == "__main__":
